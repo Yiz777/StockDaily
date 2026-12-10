@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍉 Zoe的每日果园 · 2026-12-10</title>
+<!--
+  ██████╗ ██████╗  ██████╗ ██╗  ██╗ █████╗ ███╗   ██╗
+  ╚════██╗██╔══██╗██╔═══██╗╚██╗██╔╝██╔══╝ ████╗  ██║
+   █████╔╝██████╔╝██║   ██║ ╚███╔╝ █████╗ ██╔██╗ ██║
+  ██╔═══╝ ██╔══██╗██║   ██║ ██╔██╗ ██╔══╝ ██║╚██╗██║
+  ███████╗██║  ██║╚██████╔╝██╔╝ ██╗ ███████╗██║ ╚████║
+  ╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝ ╚══════╝╚═╝  ╚═╝
+
+  ⚠️ 这是果园风格 CSS 模板文件（v6.4 清爽阅读版）。
+  ⚠️ AI 生成日报时必须读取此文件获取完整 <style> 块。
+  ⚠️ 不要自己写 CSS，不要修改 <style> 块，只替换 <body> 里的内容。
+  ⚠️ 标题必须是「🍉 Zoe的每日果园」。
+
+  v6.4 核心原则：不用图表，但要把"为什么"讲清楚。HOLD不是默认答案——必须让读者看到每只持仓的触发线。排版清爽、好扫读优先。
+  v6.4 更新：
+  - 待观察清单改为「2列紧凑卡片」：每只持仓 = 名称+现价 + 状态badge + 1行触发线。不用密集虚线文字块。
+  - 今日建议改为「信号pill + 持仓状态chips + 为什么不动3条 + 什么时候会动高亮条」，不再密密麻麻一段字。
+  - 新闻翻译官目标 4–5 条有效新闻；复刻8月中旬「英文高密度事实句→大白话解释→持仓因果链」，来源时间放在英文句末尾，不另起资料卡。
+  v6.3 遗留：今日建议必须明确「今天的信号状态」（🟢无信号安心持 / 🟡有信号要动），并写明「什么时候会让你动」。
+  - 大资金流向：三段式（流向总结 + 为什么2-3条 + 对你的意义）
+  - 待观察清单：2列紧凑卡片（名称+现价+状态badge+触发线）
+  - 今日建议：信号pill + 持仓状态chips + 为什么不动3条 + 什么时候会动高亮条
+  - 机会雷达：2-3个方向
+  - 分析师笔记：3条（1常驻+2轮换）
+  - 不再有"市场Regime判断"板块（结论永远一样，不需要单独板块）
+  - 不再有 bar-row / flow-grid / risk-meter / position-grid / antiheld-chips
+
+  果园风格核心特征：
+  - 鸡蛋黄背景 #fef9e7 + 蛋黄标题 #ffd43b + 棕色文字 #5d4e37
+  - ZCOOL KuaiLe 字体（标题）+ Nunito（正文）
+  - 页面宽度 900px
+  - 温度计 4 列卡片（手机端 2 列）
+  - 持仓速览蓝色背景 #d6e8f7
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=ZCOOL+KuaiLe&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --cream: #fef9e7; --yolk: #ffd43b; --yolk-light: #fff3bf;
+  --blue: #4a90d9; --blue-light: #d6e8f7; --blue-dark: #2c5f8a;
+  --red: #e74c3c; --red-light: #fce4e4;
+  --green: #27ae60; --green-light: #d5f5e3;
+  --brown: #5d4e37; --gray: #95a5a6;
+  --card-shadow: 0 3px 15px rgba(74, 144, 217, 0.1);
+}
+body { background: var(--cream); color: var(--brown); font-family: 'Nunito', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.7; padding: 16px; max-width: 900px; margin: 0 auto; }
+.header { background: var(--yolk); border-radius: 24px; padding: 28px 24px; margin-bottom: 20px; text-align: center; }
+.header h1 { font-family: 'ZCOOL KuaiLe', sans-serif; font-size: 28px; color: var(--brown); margin-bottom: 6px; }
+.header .date { font-size: 14px; color: var(--brown); font-weight: 600; }
+.header .badge { display: inline-block; background: white; padding: 4px 14px; border-radius: 20px; font-size: 12px; color: var(--blue-dark); margin-top: 10px; }
+.header .badge.alert { background: var(--red); color: white; }
+.one-liner { background: white; border-left: 5px solid var(--red); border-radius: 0 16px 16px 0; padding: 20px 24px; margin-bottom: 20px; box-shadow: var(--card-shadow); }
+.one-liner .label { font-size: 12px; color: var(--red); font-weight: 800; letter-spacing: 2px; }
+.one-liner .text { font-size: 17px; font-weight: 700; color: var(--brown); margin-top: 6px; }
+.section-title { font-family: 'ZCOOL KuaiLe', sans-serif; font-size: 22px; color: var(--blue-dark); margin: 28px 0 14px; border-bottom: 2px solid var(--blue-light); padding-bottom: 8px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 8px; max-width: 780px; margin-left: auto; margin-right: auto; }
+.card { background: white; border-radius: 16px; padding: 16px; box-shadow: var(--card-shadow); text-align: center; border-top: 4px solid var(--blue); }
+.card .emoji { font-size: 22px; display: block; margin-bottom: 2px; }
+.card .name { font-size: 12px; color: var(--gray); font-weight: 600; display: block; }
+.card .price { font-size: 22px; font-weight: 800; color: var(--brown); margin: 4px 0; }
+.card .change { font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 10px; display: inline-block; }
+.card .change.up { background: var(--green-light); color: var(--green); }
+.card .change.down { background: var(--red-light); color: var(--red); }
+.card .note { font-size: 11px; color: var(--gray); margin-top: 4px; }
+.alert-box { background: var(--red-light); border: 1px solid var(--red); border-radius: 16px; padding: 16px; margin-bottom: 20px; }
+.alert-box .alert-title { font-weight: 800; font-size: 16px; color: var(--red); margin-bottom: 8px; }
+.alert-box .alert-body { font-size: 14px; color: var(--brown); line-height: 2; }
+.alert-box .alert-body .rule { color: var(--red); font-weight: 600; }
+.translate-box { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: var(--card-shadow); }
+.translate-item { padding: 12px 0; border-bottom: 1px dashed var(--blue-light); }
+.translate-item:last-child { border-bottom: none; }
+.translate-item .tag { background: var(--blue); color: white; padding: 1px 8px; border-radius: 8px; font-size: 11px; }
+.translate-item .tag.red { background: var(--red); }
+.translate-item .tag.green { background: var(--green); }
+.translate-item .original { font-size: 13px; color: var(--gray); margin-bottom: 4px; }
+.translate-item .simple { font-size: 15px; color: var(--brown); font-weight: 600; }
+.translate-item .impact { font-size: 13px; color: var(--red); margin-top: 4px; font-weight: 600; }
+.portfolio { background: var(--blue-light); border-radius: 20px; padding: 20px; margin-bottom: 20px; }
+.portfolio .title { font-weight: 700; font-size: 16px; margin-bottom: 12px; }
+.bag-item { background: white; border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.bag-item .icon { font-size: 20px; } .bag-item .n { font-weight: 700; font-size: 14px; } .bag-item .d { font-size: 11px; color: var(--gray); }
+.bag-item .v { font-weight: 700; font-size: 14px; text-align: right; } .bag-item .p { font-size: 11px; font-weight: 600; text-align: right; }
+.bag-item .p.up { color: var(--green); } .bag-item .p.down { color: var(--red); }
+.portfolio .summary { text-align: center; margin-top: 12px; padding: 10px; background: var(--yolk-light); border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--brown); }
+.portfolio .cleared { text-align: center; margin-top: 8px; padding: 8px; background: var(--green-light); border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--green); }
+.advice { background: var(--yolk); border-radius: 20px; padding: 24px; margin-bottom: 20px; text-align: center; }
+.advice .emoji { font-size: 36px; } .advice .text { font-family: 'ZCOOL KuaiLe', sans-serif; font-size: 22px; color: var(--brown); margin: 6px 0; }
+.advice .sub { font-size: 13px; color: var(--brown); opacity: 0.75; }
+.term-box { background: white; border-left: 4px solid var(--yolk); border-radius: 0 16px 16px 0; padding: 20px; margin-bottom: 20px; box-shadow: var(--card-shadow); }
+.term-box .term-title { font-weight: 800; font-size: 18px; color: var(--blue-dark); margin-bottom: 4px; }
+.opportunity-box { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: var(--card-shadow); border-left: 4px solid var(--blue); }
+.opportunity-box .op-title { font-weight: 700; font-size: 15px; color: var(--blue-dark); margin-bottom: 8px; }
+.opportunity-box .op-body { font-size: 14px; color: var(--brown); line-height: 1.8; }
+.kol-item { background: white; border-radius: 14px; padding: 12px 16px; margin-bottom: 8px; }
+.kol-item .name { font-weight: 700; font-size: 14px; color: var(--blue-dark); }
+.kol-item .handle { font-size: 11px; color: var(--gray); } .kol-item .take { font-size: 14px; color: var(--brown); margin-top: 4px; }
+.kol-item .why { font-size: 12px; color: var(--red); margin-top: 4px; font-weight: 600; }
+.links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.link-card { background: white; border-radius: 14px; padding: 14px 10px; text-align: center; text-decoration: none; color: var(--brown); box-shadow: var(--card-shadow); border: 2px solid transparent; }
+.link-card:hover { border-color: var(--blue); } .link-card .emoji { font-size: 26px; display: block; } .link-card .name { font-size: 13px; font-weight: 700; }
+footer { text-align: center; padding: 24px; color: var(--gray); font-size: 12px; }
+@media (max-width: 600px) { .header h1 { font-size: 24px; } .card .price { font-size: 19px; } .cards { grid-template-columns: repeat(2, 1fr) !important; } }
+
+/* ===== v6.1 资金流向（文字三段式：流向 + 为什么 + 对你的意义，不用图表）===== */
+.flow-box { background: white; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: var(--card-shadow); border-left: 4px solid var(--blue); }
+.flow-title { font-family: 'ZCOOL KuaiLe', sans-serif; font-size: 20px; color: var(--blue-dark); margin-bottom: 10px; }
+.flow-reason { font-size: 14px; color: var(--brown); line-height: 2; margin-top: 6px; padding: 10px 14px; background: #f8f6f0; border-radius: 10px; }
+.flow-reason strong { color: var(--blue-dark); }
+.flow-conclusion { background: var(--yolk-light); padding: 8px 14px; border-radius: 10px; font-size: 14px; color: var(--brown); font-weight: 600; margin-top: 10px; }
+
+/* ===== v6.4 待观察清单：2列紧凑卡片（替代密集虚线文字块）===== */
+.watch-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:8px; }
+.watch-card { background:white; border-radius:12px; padding:12px 14px; box-shadow:var(--card-shadow); border-left:4px solid var(--blue); }
+.watch-card .w-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+.watch-card .w-name { font-weight:700; font-size:14px; color:var(--brown); }
+.watch-card .w-name em { font-style:normal; color:var(--gray); font-size:12px; margin-left:5px; }
+.watch-card .w-badge { font-size:11px; font-weight:700; padding:2px 9px; border-radius:10px; white-space:nowrap; }
+.watch-card .w-badge.ok { background:var(--green-light); color:var(--green); }
+.watch-card .w-badge.wait { background:var(--yolk-light); color:var(--brown); }
+.watch-card .w-badge.alert { background:var(--red-light); color:var(--red); }
+.watch-card .w-trigger { font-size:12px; color:var(--brown); margin-top:7px; line-height:1.5; }
+@media (max-width:600px){ .watch-grid{ grid-template-columns:1fr; } }
+
+/* ===== v6.4 今日建议：信号pill + 持仓chips + 高亮行动条 ===== */
+.advice-head { display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:14px; }
+.signal-pill { font-size:15px; font-weight:800; padding:4px 16px; border-radius:20px; }
+.signal-pill.calm { background:var(--green-light); color:var(--green); }
+.signal-pill.alert { background:var(--red); color:white; }
+.advice-summary { font-family:'ZCOOL KuaiLe',sans-serif; font-size:19px; color:var(--brown); }
+.hold-chips { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-bottom:14px; }
+.hchip { font-size:12px; font-weight:600; padding:3px 11px; border-radius:12px; background:white; color:var(--blue-dark); box-shadow:var(--card-shadow); }
+.hchip .s-ok { color:var(--green); } .hchip .s-wait { color:var(--brown); } .hchip .s-alert { color:var(--red); }
+.advice-why { text-align:left; background:rgba(255,255,255,0.55); border-radius:12px; padding:12px 14px; margin-bottom:12px; }
+.advice-why .why-title { font-weight:800; font-size:13px; color:var(--blue-dark); margin-bottom:6px; }
+.advice-why .why-item { font-size:13px; color:var(--brown); line-height:1.7; }
+.advice-action { background:var(--blue); color:white; border-radius:12px; padding:10px 14px; font-size:13px; font-weight:600; line-height:1.6; }
+</style>
+</head>
+<body>
+<!-- 01 顶部 -->
+<div class="header">
+  <h1>🍉 Zoe的每日果园</h1>
+  <div class="date">2026-12-10 · 星期四 · 美股12月9日盘后</div>
+  <div><span class="badge">💱 USD/CNY 约6.674</span><span class="badge">🌡️ VIX 约21.4</span><span class="badge alert">🏦 今夜CPI复核</span></div>
+</div>
+
+<!-- 02 今日一句话 -->
+<div class="one-liner"><div class="label">🍓 今日一句话</div><div class="text">Fed这次加息不意外，但明年路径更紧；六只HOLD，首批新钱暂停。</div></div>
+
+<!-- 03 市场温度计 -->
+<div class="section-title">🌡️ 市场温度计 · 12月9日收盘</div>
+<div class="cards">
+  <div class="card"><div class="emoji">📈</div><div class="name">标普500</div><div class="price">7,258.07</div><div class="change up">+0.01%</div><div class="note">盘中深跌后收平</div></div>
+  <div class="card"><div class="emoji">🚀</div><div class="name">纳斯达克</div><div class="price">24,063.38</div><div class="change up">+0.16%</div><div class="note">芯片托住指数</div></div>
+  <div class="card"><div class="emoji">🏭</div><div class="name">道琼斯</div><div class="price">50,735.17</div><div class="change down">-0.01%</div><div class="note">几乎原地踏步</div></div>
+  <div class="card"><div class="emoji">🌡️</div><div class="name">VIX</div><div class="price">约21.4</div><div class="change down">约-1.8%</div><div class="note">跨源20.66–21.43</div></div>
+  <div class="card"><div class="emoji">🥇</div><div class="name">黄金期货</div><div class="price">约&#36;3,806.5</div><div class="change up">约+0.3%</div><div class="note">高利率下仍有避险</div></div>
+  <div class="card"><div class="emoji">🛢️</div><div class="name">布伦特原油</div><div class="price">&#36;89.70</div><div class="change down">-1.2%</div><div class="note">抹去早盘涨幅</div></div>
+  <div class="card"><div class="emoji">💱</div><div class="name">美元/人民币</div><div class="price">约6.674</div><div class="change up">约+0.1%</div><div class="note">亚洲早盘附近值</div></div>
+  <div class="card"><div class="emoji">💵</div><div class="name">10年美债</div><div class="price">约4.96%</div><div class="change down">约-6基点</div><div class="note">冲高后回落</div></div>
+</div>
+
+<!-- 04 顶部关键提醒 -->
+<div class="alert-box"><div class="alert-title">⚠️ 顶部关键提醒：加息符合预期，点阵图比预期更紧</div><div class="alert-body">Fed一致通过加息25个基点，当前目标区间升至<strong>4.00%–4.25%</strong>；12月点阵图把2027年利率中值从9月的<strong>4.1%</strong>上调到<strong>4.6%</strong>，等于暗示明年至少还可能有两次25个基点加息。对QQQ和WDC来说，今天这25个基点已被市场消化，真正的新压力是“高利率更久”。<span class="rule">下一次复核：北京时间12月10日21:30看11月CPI；若通胀偏热或10年债重新持续站上5.10%，继续留现金。即使CPI温和，也先观察两个交易日，不追议息后的反弹。</span></div></div>
+
+<!-- 05 资金流 -->
+<div class="section-title">📈 大资金流向 · 宽基仍撤，科技与信用债接到钱</div>
+<div class="flow-box"><div class="flow-title">最新可得份额数据仍谨慎，不等于议息后全面追涨</div><div class="flow-reason"><strong>为什么？</strong><br>• 12月9日发布的ETF份额口径合计约净流出53亿美元：SPY约流出21亿、IVV约流出26亿、IWM约流出5.55亿，等权RSP却约流入4.53亿。<br>• 科技类别约流入1.80亿美元，XLK约流入5.90亿，但半导体SMH约流出5.08亿；科技内部仍是挑方向，不是一起买。<br>• 公司债约流入5.52亿，其中HYG约流入5.11亿；公用事业约流入1.84亿，能源约流出2.97亿。以上反映前一收盘后的份额变化，不是12月9日盘中逐笔成交。</div><div class="flow-conclusion">→ 对你的意义：QQQ有选择性资金支撑，SCHD的防御作用仍在；WDC虽涨超3%，但半导体资金没有同步确认，现金不追涨。</div></div>
+
+<!-- 06 市场风格 -->
+<div class="section-title">🎨 市场风格 · 鹰派路径被消化，小盘比大盘更强</div>
+<div class="flow-box"><div class="flow-title">先跌后收回，说明市场在重新定价，而不是单边恐慌</div><div class="flow-reason">标普在Fed公布后最多跌约1.4%，最终几乎收平；纳指涨0.16%，罗素2000涨约0.7%。10年债从决议后4.99%回落到约4.96%，让小盘与高估值资产得到喘息，但新点阵图仍把明年利率中值抬到4.6%。</div><div class="flow-conclusion">→ 组合动作：VOO、QQQ继续长期HOLD；WDC的+3.15%只做价格复核，不追；SCHD和现金继续负责减震。</div></div>
+
+<!-- 07 新闻翻译官 -->
+<div class="section-title">🔤 新闻翻译官 · 4条有效信息</div>
+<div class="translate-box">
+  <div class="translate-item"><span class="tag red">利率路径</span><div class="original"><a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" target="_blank" rel="noopener">The Federal Reserve unanimously raised the federal funds target range by 25 basis points to 4.00%–4.25%, while the December projections put the median 2027 policy rate at 4.6%, up from 4.1% in September and consistent with at least two more quarter-point hikes.</a> <small>— Federal Reserve · 2026-12-09 14:00 ET</small></div><div class="simple">💬 这次加息幅度没有超预期，真正变紧的是明年的路线图：2027年利率中值比9月高了0.5个百分点。大白话就是“今天这一步市场猜到了，但高利率可能多待更久”，成长股需要更强盈利才能抵消估值压力。</div><div class="impact">→ 2027利率路径上移 → 成长股折现率更高 → QQQ/WDC继续HOLD但暂停新钱首批；VOO/SCHD不卖，现金等CPI。</div></div>
+  <div class="translate-item"><span class="tag">债券与商品</span><div class="original"><a href="https://apnews.com/article/stock-markets-ai-earnings-oil-4edcac40c482ff96b1e1e8588b523aed" target="_blank" rel="noopener">The S&amp;P 500 fell as much as 1.4% after the Fed announcement before closing up 0.99 point at 7,258.07, while the 10-year Treasury yield jumped to 4.99% and then returned to 4.96%, and Brent crude fell 1.2% to &#36;89.70.</a> <small>— Associated Press · 2026-12-09 close</small></div><div class="simple">💬 股市先被更鹰的路径吓到，随后把跌幅收回；债券利率也冲高回落，说明市场没有把新点阵图理解成“马上失控”。原油下跌减轻了一点通胀和餐饮成本压力，但今晚CPI才是更直接的确认。</div><div class="impact">→ 股债冲击被吸收、油价回落 → VOO/MCD边际减压 → 不追收盘修复；若CPI偏热，现金继续不动。</div></div>
+  <div class="translate-item"><span class="tag green">AI芯片</span><div class="original"><a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026" target="_blank" rel="noopener">Broadcom reported fiscal fourth-quarter revenue of &#36;35.4 billion, up 97% year over year, AI semiconductor revenue of &#36;22.3 billion, up 245%, and non-GAAP EPS of &#36;3.91, up 100%, while guiding first-quarter revenue to about &#36;38.7 billion and AI revenue to &#36;26.0 billion.</a> <small>— Broadcom Investor Relations · 2026-12-09 after close</small></div><div class="simple">💬 Broadcom的增长不是靠一句“AI很热”，而是AI芯片收入一年增了245%，下一季还给出260亿美元目标。这证明大型算力投入仍强，但它只能旁证整个硬件链需求，不能替代WDC自己的订单、价格和指引。</div><div class="impact">→ AI芯片收入与指引强 → QQQ盈利支撑增强、WDC获得行业旁证 → 两者继续HOLD；WDC当日涨超3%也不追。</div></div>
+  <div class="translate-item"><span class="tag green">AI软件</span><div class="original"><a href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf" target="_blank" rel="noopener">Adobe reported record fiscal fourth-quarter revenue of &#36;6.87 billion, up 11% year over year, non-GAAP EPS of &#36;6.38, and FY2026 AI-first revenue above &#36;450 million, more than triple the prior year.</a> <small>— Adobe · 2026-12-09 after close</small></div><div class="simple">💬 Adobe给出了AI软件开始真正收费的证据：AI优先业务收入超过4.5亿美元，并且同比翻了三倍多。不过体量相对公司总收入仍小，不能只凭增长率就断言所有软件公司都已解决AI变现问题。</div><div class="impact">→ AI软件收入开始变现 → QQQ内部软件链基本面改善 → QQQ长期HOLD，但在4.6%利率路径下不提高仓位。</div></div>
+</div>
+<div class="opportunity-box"><div class="op-title">新闻质量闸门</div><div class="op-body">4条分别来自Fed官方材料、可信跨资产收盘报道、Broadcom与Adobe正式财报，覆盖宏观政策、债券/商品反应、AI芯片与AI软件经营数据。每条都有关键数字、预期差或因果、大白话和“A→B→具体持仓/现金动作”；没有把指数涨跌、日历、无原因异动、旧KOL观点或营销材料当新闻。WDC、MCD、UNH昨夜未发现足以改变投资逻辑的新公司级披露，因此没有硬凑一条“持仓新闻”。</div></div>
+
+<!-- 08 持仓 -->
+<div class="section-title">👜 持仓速览 · 2涨4跌，组合基本收平</div>
+<div class="portfolio"><div class="title">按12月9日收盘公开值估算</div>
+  <div class="bag-item"><div><span class="icon">🌳</span> <span class="n">VOO</span><div class="d">大盘核心</div></div><div class="v">约&#36;665.36<div class="p down">约-0.08%</div></div></div>
+  <div class="bag-item"><div><span class="icon">🚀</span> <span class="n">QQQ</span><div class="d">成长核心</div></div><div class="v">&#36;651.50<div class="p up">+0.27%</div></div></div>
+  <div class="bag-item"><div><span class="icon">🛡️</span> <span class="n">SCHD</span><div class="d">红利底仓</div></div><div class="v">&#36;35.18<div class="p down">-1.10%</div></div></div>
+  <div class="bag-item"><div><span class="icon">💾</span> <span class="n">WDC</span><div class="d">存储周期</div></div><div class="v">&#36;307.92<div class="p up">+3.15%</div></div></div>
+  <div class="bag-item"><div><span class="icon">🍔</span> <span class="n">MCD</span><div class="d">消费防御</div></div><div class="v">&#36;283.19<div class="p down">-0.06%</div></div></div>
+  <div class="bag-item"><div><span class="icon">🏥</span> <span class="n">UNH</span><div class="d">医疗修复</div></div><div class="v">约&#36;359.00<div class="p down">约-0.71%</div></div></div>
+  <div class="summary">证券约&#36;2,282.00 + 现金&#36;639.87 = 组合约&#36;2,921.87；现金约21.9%</div>
+  <div class="cleared">证券当日约-&#36;0.10，组合含现金约持平。VOO公开收盘值约&#36;664.55–&#36;666.16，UNH约&#36;358.32–&#36;359.43，故组合为估算；六只盘后未确认超过±3%的新异动。</div>
+</div>
+
+<!-- 09 待观察清单 -->
+<div class="section-title">👀 待观察清单 · 每只都写清“何时会动”</div>
+<div class="watch-grid">
+  <div class="watch-card"><div class="w-top"><div class="w-name">VOO <em>约&#36;665.36</em></div><span class="w-badge ok">HOLD</span></div><div class="w-trigger">长期核心；今晚CPI与两日利率确认前暂停新钱，不按一天波动买卖。</div></div>
+  <div class="watch-card"><div class="w-top"><div class="w-name">QQQ <em>&#36;651.50</em></div><span class="w-badge wait">HOLD</span></div><div class="w-trigger">2027利率中值已明显上移；先延后新钱，不自动卖出。</div></div>
+  <div class="watch-card"><div class="w-top"><div class="w-name">SCHD <em>&#36;35.18</em></div><span class="w-badge ok">HOLD</span></div><div class="w-trigger">红利底仓；按月度资金规则补，不因单日跌1.10%临时加单。</div></div>
+  <div class="watch-card"><div class="w-top"><div class="w-name">WDC <em>&#36;307.92</em></div><span class="w-badge wait">HOLD</span></div><div class="w-trigger">上涨3.15%只触发价格复核；财报miss、指引下调或大客户削减CapEx才评估卖出，目前均未确认。</div></div>
+  <div class="watch-card"><div class="w-top"><div class="w-name">MCD <em>&#36;283.19</em></div><span class="w-badge ok">HOLD</span></div><div class="w-trigger">同店销售连续两季为负，或估值超过30倍时复核；油价回落不构成单独加仓信号。</div></div>
+  <div class="watch-card"><div class="w-top"><div class="w-name">UNH <em>约&#36;359.00</em></div><span class="w-badge wait">HOLD</span></div><div class="w-trigger">强制拆分，或医疗成本率连续两季高于90%才卖；调查解决前不加仓。</div></div>
+</div>
+
+<!-- 10 关键事件 -->
+<div class="section-title">🗓️ 关键事件 · 今晚CPI是第二道门</div>
+<div class="opportunity-box"><div class="op-title">已落地 · FOMC加息25个基点，2027中值升至4.6%</div><div class="op-body">本次幅度符合预期，路径却明显上移；因此此前“点阵图不明显上移才部署首批”的条件没有通过。</div></div>
+<div class="opportunity-box"><div class="op-title">北京时间12月10日21:30 · 11月CPI</div><div class="op-body">若整体和核心月率都不高于0.3%、10年债继续低于5.10%，只解除“通胀更坏”的担心；仍需观察两个交易日，再决定是否恢复月度首批。</div></div>
+<div class="opportunity-box"><div class="op-title">北京时间2027年1月28日03:00左右 · 下一次FOMC</div><div class="op-body">若CPI偏热或利率重新上冲，下一个正式路径复核点就是1月27日美东决议；届时再看是否暂停更久。</div></div>
+
+<!-- 11 今日建议 -->
+<div class="section-title">🧭 今日建议 · 点阵图条件未通过，首批新钱暂停</div>
+<div class="advice-v2">
+  <div class="signal-pill yellow">🟡 有资金调度信号，但执行门槛未通过；六只全部HOLD</div>
+  <div class="hold-chips"><span>VOO HOLD</span><span>QQQ HOLD</span><span>SCHD HOLD</span><span>WDC HOLD</span><span>MCD HOLD</span><span>UNH HOLD</span></div>
+  <div class="why-list"><strong>为什么不动？</strong><br>① 现金21.9%高于15%提醒线，但2027点阵图从4.1%升至4.6%，此前设定的“路径不明显上移”条件已经失败。<br>② 今晚21:30还有CPI；一次盘中深跌后收回，不足以证明高利率压力结束。<br>③ 六只没有基本面卖出线触发，VIX约21.4也未超过30的恐慌加仓线；至少保留约&#36;412现金。</div>
+  <div class="move-trigger">什么时候会动：先确认旧单没有重复、新钱已到账；今晚CPI整体与核心月率都不高于0.3%，且10年债连续两个交易日低于5.10%，再评估是否恢复12月新钱首批约1/3，仍按VOO 40% / QQQ 20% / SCHD 30% / MCD 10%，并保留至少约&#36;412现金。若CPI偏热、10年债上冲或成长股因4.6%路径再受压，就等到下一次月度检查或1月FOMC，不临时追买。</div>
+</div>
+
+<!-- 12 机会雷达 -->
+<div class="section-title">📡 机会雷达</div>
+<div class="opportunity-box"><div class="op-title">① Broadcom验证AI芯片需求，但不替WDC发言</div><div class="op-body">AI芯片收入同比增245%是硬证据；先通过QQQ间接持有，WDC仍只看自己的财报、指引和客户CapEx。</div></div>
+<div class="opportunity-box"><div class="op-title">② Adobe验证AI软件开始收费，利率仍压估值</div><div class="op-body">AI-first收入翻三倍多说明变现有进展；4.6%的明年利率中值又限制估值扩张，所以QQQ持有但不加速买。</div></div>
+<div class="opportunity-box"><div class="op-title">③ CPI温和也只恢复“复核”，不是自动买入</div><div class="op-body">必须同时满足旧单、新钱、CPI和10年债条件，才考虑按40/20/30/10部署首批；不因收盘翻红改变比例。</div></div>
+
+<!-- 13 今日小词典 -->
+<div class="section-title">📖 今日小词典</div>
+<div class="term-box"><div class="term-title">点阵图 · Dot Plot</div><div>每个点代表一位Fed决策者认为某年末利率应在的位置，中值不是承诺，却会改变市场对“利率要高多久”的估计。12月图把2027年中值从4.1%抬到4.6%，所以即使本次只加25个基点，QQQ与WDC仍要面对更高的长期折现率。</div></div>
+
+<!-- 14 分析师笔记 -->
+<div class="section-title">📝 分析师笔记</div>
+<div class="kol-item"><div class="name">常驻 · 规则优先于收盘颜色</div><div class="take">标普从盘中-1.4%拉回到收平很吸引人，但“点阵图不明显上移”这条执行门槛已经没有通过。</div><div class="why">为什么重要：不让盘中情绪替代资金纪律。</div></div>
+<div class="kol-item"><div class="name">轮换 · 企业盈利仍强，估值环境却更难</div><div class="take">Broadcom与Adobe给出真实AI收入增长，同时Fed把2027中值抬到4.6%。</div><div class="why">为什么重要：基本面支持HOLD，不等于现在要提高仓位。</div></div>
+<div class="kol-item"><div class="name">轮换 · 下一步只看两个可验证条件</div><div class="take">今晚CPI月率不高于0.3%，以及10年债连续两日低于5.10%。</div><div class="why">为什么重要：满足才恢复首批复核；不满足就继续等。</div></div>
+
+<!-- 15 日历与来源 -->
+<div class="section-title">📅 接下来7天</div>
+<div class="opportunity-box"><div class="op-body"><strong>北京时间12月10日21:30：</strong>11月CPI，今晚第二复核点。<br><strong>北京时间12月11—12日：</strong>观察10年债是否连续低于5.10%，以及成长股是否能消化4.6%路径。<br><strong>北京时间2027年1月28日03:00左右：</strong>下一次FOMC决议；若本周条件不通过，这是下一次正式路径复核点。</div></div>
+<div class="section-title">🔗 数据与原始来源</div>
+<div class="links-grid">
+  <a class="link-card" href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener"><span class="emoji">🏦</span><span class="name">Fed决议</span></a>
+  <a class="link-card" href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" target="_blank" rel="noopener"><span class="emoji">📍</span><span class="name">12月点阵图</span></a>
+  <a class="link-card" href="https://apnews.com/article/stock-markets-ai-earnings-oil-4edcac40c482ff96b1e1e8588b523aed" target="_blank" rel="noopener"><span class="emoji">📰</span><span class="name">AP收盘与跨资产</span></a>
+  <a class="link-card" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" target="_blank" rel="noopener"><span class="emoji">💵</span><span class="name">美国财政部利率</span></a>
+  <a class="link-card" href="https://www.etfchannel.com/article/202612/etf-flows-report-for-12-09-2026-vxx-csd-pdp-tfflowreport12092026.htm/" target="_blank" rel="noopener"><span class="emoji">💧</span><span class="name">ETF份额变动</span></a>
+  <a class="link-card" href="https://finance.yahoo.com/quote/QQQ/history/" target="_blank" rel="noopener"><span class="emoji">👜</span><span class="name">持仓行情复核</span></a>
+  <a class="link-card" href="https://investors.broadcom.com/" target="_blank" rel="noopener"><span class="emoji">🧠</span><span class="name">Broadcom财报</span></a>
+  <a class="link-card" href="https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf" target="_blank" rel="noopener"><span class="emoji">🎨</span><span class="name">Adobe财报</span></a>
+</div>
+<div class="opportunity-box"><div class="op-title">核验说明</div><div class="op-body">标普、纳指、道指、10年债与布伦特由AP收盘稿并与第二公开源交叉核验；Fed利率与点阵图以官方材料为准。VOO、UNH与VIX的免费公开收盘源存在小幅差异，正文披露区间并使用“约”，未强行伪精确；QQQ、SCHD、WDC、MCD使用历史行情页复核。黄金与汇率为12月9日收盘/北京时间12月10日亚洲早盘附近值。ETF资金流是份额变化口径，滞后于12月9日盘中。六只盘后未确认超过±3%异动；Broadcom与Adobe是行业证据，不写成WDC自身经营信号。</div></div>
+
+<!-- 16 结尾 -->
+<footer>数据截至北京时间2026-12-10 09:15（美股12月9日盘后） · 仅作个人投资记录，不构成投资建议<br>🍉 Zoe的每日果园 · 慢慢种，稳稳收</footer>
+</body>
+</html>
